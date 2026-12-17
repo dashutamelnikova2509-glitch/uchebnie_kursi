@@ -1,0 +1,94 @@
+﻿<Window x:Class="UchebnyeKursy.StudentTasksWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Задания ученика"
+        Height="600"
+        Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F9">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="#263B63"
+                CornerRadius="10"
+                Padding="18"
+                Margin="0,0,0,15">
+            <StackPanel>
+                <TextBlock Text="Задания урока"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+
+                <TextBlock x:Name="LessonNameText"
+                           FontSize="16"
+                           Foreground="White"
+                           Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="1"
+                   Text="Список заданий:"
+                   FontSize="19"
+                   FontWeight="Bold"
+                   Foreground="#263B63"
+                   Margin="0,0,0,12"/>
+
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="12">
+            <DataGrid x:Name="TasksGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      CanUserAddRows="False"
+                      GridLinesVisibility="Horizontal">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Задание"
+                                        Binding="{Binding Name}"
+                                        Width="2*"/>
+
+                    <DataGridTextColumn Header="Срок выполнения"
+                                        Binding="{Binding DueDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Статус"
+                                        Binding="{Binding Status}"
+                                        Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+
+            <Button Content="Открыть задание"
+                    Width="160"
+                    Height="40"
+                    Margin="0,0,10,0"
+                    Click="OpenTask_Click"/>
+
+            <Button Content="Обновить"
+                    Width="110"
+                    Height="40"
+                    Margin="0,0,10,0"
+                    Click="Refresh_Click"/>
+
+            <Button Content="Закрыть"
+                    Width="110"
+                    Height="40"
+                    Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

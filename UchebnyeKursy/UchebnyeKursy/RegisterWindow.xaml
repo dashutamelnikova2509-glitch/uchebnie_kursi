@@ -1,0 +1,82 @@
+﻿<Window x:Class="UchebnyeKursy.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация"
+        Height="620"
+        Width="450"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F1F5F9">
+
+    <Border Background="White"
+            Margin="25"
+            Padding="30"
+            CornerRadius="15">
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <TextBlock Text="РЕГИСТРАЦИЯ"
+                           FontSize="25"
+                           FontWeight="Bold"
+                           Foreground="#2563EB"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,10"/>
+
+                <TextBlock Text="Создание аккаунта ученика"
+                           Foreground="Gray"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,25"/>
+
+                <TextBlock Text="ФИО"/>
+                <TextBox x:Name="FullNameBox"
+                         Height="40"
+                         Padding="10"
+                         Margin="0,5,0,15"/>
+
+                <TextBlock Text="Логин"/>
+                <TextBox x:Name="LoginBox"
+                         Height="40"
+                         Padding="10"
+                         Margin="0,5,0,15"/>
+
+                <TextBlock Text="Пароль"/>
+                <PasswordBox x:Name="PasswordBox"
+                             Height="40"
+                             Padding="10"
+                             Margin="0,5,0,15"/>
+
+                <TextBlock Text="Повторите пароль"/>
+                <PasswordBox x:Name="ConfirmPasswordBox"
+                             Height="40"
+                             Padding="10"
+                             Margin="0,5,0,15"/>
+
+                <TextBlock Text="Класс"/>
+                <ComboBox x:Name="ClassCombo"
+                          Height="40"
+                          Padding="10"
+                          Margin="0,5,0,25"
+                          DisplayMemberPath="Name"
+                          SelectedValuePath="Id"/>
+
+                <Button Content="ЗАРЕГИСТРИРОВАТЬСЯ"
+                        Height="45"
+                        Background="#2563EB"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Click="Register_Click"/>
+
+                <Button Content="Назад"
+                        Height="40"
+                        Margin="0,10,0,0"
+                        Background="Transparent"
+                        Foreground="#2563EB"
+                        BorderThickness="0"
+                        Click="Back_Click"/>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</Window>
